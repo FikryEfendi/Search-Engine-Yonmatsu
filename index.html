@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonmatsu - Search Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-element circle circle1"></div>
+    <div class="bg-element circle circle2"></div>
+    <div class="bg-element circle circle3"></div>
+    <div class="bg-element circle circle4"></div>
+    <div class="bg-element square square1"></div>
+    <div class="bg-element square square2"></div>
+    <div class="bg-element triangle triangle1"></div>
+    <div class="bg-element star star1"></div>
+    <div class="bg-element star star2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Yonmatsu</h1>
+            <p>Temukan banyak hal menarik disini</p>
+            <div class="requirements-info">
+                <small>Ketik 1 karakter → Pilih kata → Pilih kalimat → Lihat detail lengkap</small>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" 
+                   placeholder="Masukkan 1 Karakter">
+            <div class="search-hint">
+                💡 Masukkan 1 Karakter
+            </div>
+        </div>
+
+        <!-- Level 1: Kata Dasar (15 kata) -->
+        <div id="level1Section" class="section hidden">
+            <h2 class="section-title">📚 Kata Dasar (Pilih Kata)</h2>
+            <div class="info-banner">
+                <span class="badge">Level 1</span>
+                <span id="level1Count"></span>
+            </div>
+            <div id="level1Results" class="kata-grid"></div>
+        </div>
+
+        <!-- Level 2: Kalimat (5 kalimat per kata) -->
+        <div id="level2Section" class="section hidden">
+            <div class="breadcrumb">
+                <span onclick="backToLevel1()">← Kembali ke Kata Dasar</span>
+            </div>
+            <h2 class="section-title">📄 Kalimat (Pilih untuk Detail)</h2>
+            <div class="info-banner">
+                <span class="badge">Level 2</span>
+                <span id="level2Count"></span>
+            </div>
+            <div id="level2Results" class="kalimat-list"></div>
+        </div>
+
+        <!-- Level 3: Detail Lengkap (Informasi + Gambar + Video) -->
+        <div id="level3Section" class="section hidden">
+            <div class="breadcrumb">
+                <span onclick="backToLevel2()">← Kembali ke Kalimat</span>
+            </div>
+            <h2 class="section-title">🎯 Informasi Lengkap</h2>
+            <div class="info-banner">
+                <span class="badge">Level 3</span>
+                <span>Detail Lengkap</span>
+            </div>
+            
+            <div id="level3Results" class="detail-container">
+                <!-- Informasi Teks -->
+                <div class="detail-card info-card">
+                    <div class="card-header">
+                        <h3>📋 Informasi</h3>
+                    </div>
+                    <div id="infoContent" class="card-content"></div>
+                </div>
+
+                <!-- Gambar -->
+                <div class="detail-card image-card">
+                    <div class="card-header">
+                        <h3>🖼️ Gambar</h3>
+                    </div>
+                    <div id="imageContent" class="card-content"></div>
+                </div>
+
+                <!-- Video -->
+                <div class="detail-card video-card">
+                    <div class="card-header">
+                        <h3>🎥 Video</h3>
+                    </div>
+                    <div id="videoContent" class="card-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- Load Dataset dan Script -->
+    <script src="script.js"></script>
+</body>
+</html>
